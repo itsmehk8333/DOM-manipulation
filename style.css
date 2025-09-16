@@ -1,0 +1,93 @@
+:root{
+  --bg: #000;
+  --text: #fff;
+  --accent: #cfe8ef;
+  --btn-bg: #efefef;
+  --err: #c0392b;
+}
+
+html,body{
+  height:100%;
+  margin:0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container{
+  max-width:1100px;
+  padding: 40px 80px;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+h1{
+  font-size:96px;
+  margin: 0 0 18px 0;
+  font-weight: 300;
+  letter-spacing: -1px;
+}
+
+.subtitle{
+  font-size:20px;
+  margin-bottom:20px;
+  color: #dfe9ea;
+}
+
+.hr {
+  width: 230px;
+  height: 2px;
+  background: rgba(255,255,255,0.08);
+  margin: 10px 0 28px 0;
+  border-radius:2px;
+}
+
+.status .count {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.error {
+  color: var(--err);
+  margin-bottom: 22px;
+  font-weight: 600;
+  display: none; /* hidden by default */
+}
+
+.controls {
+  display:flex;
+  gap:20px;
+  align-items:center;
+}
+
+.btn {
+  background: var(--btn-bg);
+  color: #111;
+  border: none;
+  padding: 12px 36px;
+  cursor: pointer;
+  font-size:16px;
+  border-radius:2px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-decrement {
+  background: #cfe8ef;
+  color: rgba(0,0,0,0.55);
+}
+
+.btn-clear {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.12);
+  padding: 10px 36px;
+}
+
+/* small screen adjustments */
+@media (max-width:640px){
+  .container{ padding: 30px; }
+  h1{ font-size:48px; }
+  .controls{ flex-wrap:wrap; gap:12px; }
+}
