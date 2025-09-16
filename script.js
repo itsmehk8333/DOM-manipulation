@@ -5,39 +5,43 @@ const decrementBtn = document.getElementById('decrementBtn');
 const clearBtn = document.getElementById('clearBtn');
 const errorMsg = document.getElementById('errorMsg');
 
-let count = 0;
+let count = 1;
 
-// render UI according to current count
 function render() {
   countDisplay.textContent = count;
+
   // show clear button only if count > 0
   clearBtn.style.display = (count > 0) ? 'inline-block' : 'none';
-  // hide error message by default
-  errorMsg.style.display = 'none';
+
+  // 🔹 Show error when count === 0
+  if (count === 0) {
+    errorMsg.style.display = 'block';
+    decrementBtn.classList.add('disabled');
+  } else {
+    errorMsg.style.display = 'none';
+    decrementBtn.classList.remove('disabled');
+  }
 }
 
-// increment handler
+// increment
 incrementBtn.addEventListener('click', () => {
-  count = count + 1;
+  count++;
   render();
 });
 
-// decrement handler
+// decrement
 decrementBtn.addEventListener('click', () => {
-  if (count === 0) {
-    // show red error message if trying to go below 0
-    errorMsg.style.display = 'block';
-    return;
+  if (count > 0) {
+    count--;
   }
-  count = count - 1;
   render();
 });
 
-// clear handler
+// clear
 clearBtn.addEventListener('click', () => {
   count = 0;
   render();
 });
 
-// initial render on load
+// initial render
 render();
